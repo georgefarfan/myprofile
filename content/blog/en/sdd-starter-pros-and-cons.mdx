@@ -1,0 +1,445 @@
+---
+title: "SDD Starter: From Writing Prompts to Building with Specifications"
+excerpt: "Why define what to build before asking an AI agent for code, how to start with SDD using Markdown, and when it is worth applying."
+date: "2026-11-19"
+tags: ["sdd", "specifications", "workflow", "productivity", "ai"]
+published: true
+cover: "/images/sdd-starter-banner.svg"
+---
+
+# 🚀 SDD Starter: From Writing Prompts to Building with Specifications
+
+## Introduction: Are we developing software or just generating code?
+
+Artificial intelligence has changed how we develop software. If you work regularly with tools such as GitHub Copilot, Claude Code, Cursor, or Codex, you have probably already noticed.
+
+Today we can ask an agent to create components, implement services, fix bugs, or even carry out a full refactoring. What used to take hours can now be done in much less time.
+
+But there is a question we should ask ourselves:
+
+**Does an AI that generates code mean it is actually building what we need?**
+
+Not necessarily.
+
+Imagine we are working on an application and ask GitHub Copilot to implement a feature. The agent analyzes the project, generates the files, and returns a solution that, apparently, works.
+
+So far, everything looks right. But when we review the code, we find that it used a different architecture, added unnecessary dependencies, or interpreted the business rules differently.
+
+So we start fixing it with new prompts. And then with more. Until we finally get something close to what we needed from the start.
+
+The problem is not always the model's capability. Often it is in **how we define what we want to build**.
+
+That is where **SDD (Spec-Driven Development)** comes in.
+
+---
+
+## 🧩 What is SDD?
+
+SDD stands for *Spec-Driven Development*.
+
+Although it has recently gained prominence thanks to AI agents, the idea of defining requirements before programming is not new in software engineering.
+
+What is interesting is how this approach adapts to AI-assisted development.
+
+**SDD proposes that specifications be the starting point of development, instead of beginning directly with implementation.**
+
+Before writing code, we define what we need to build, how it should behave, and what conditions it must meet to be considered done.
+
+These specifications act as a shared reference between developers, AI agents, and work teams.
+
+### What changes compared to working only with prompts?
+
+When we use agents without a defined process, it is easy to end up in a cycle like this:
+
+```text
+Prompt
+   ↓
+Code generation
+   ↓
+Review
+   ↓
+Corrections
+   ↓
+New prompts
+   ↓
+Result
+```
+
+This flow is not wrong. In fact, it can work perfectly well for small tasks.
+
+The problem appears when the feature starts to grow and we need to keep requirements, technical decisions, and context across several interactions.
+
+With SDD we add a definition stage before implementing:
+
+```text
+Requirements
+    ↓
+Specifications
+    ↓
+Technical design
+    ↓
+Task plan
+    ↓
+Implementation
+    ↓
+Validation
+```
+
+The difference matters. We no longer depend only on the agent remembering or correctly interpreting our instructions. We have a documented reference that we can review, modify, and use to validate the result.
+
+And something fundamental: **SDD does not mean writing documentation for its own sake.** The amount of information should be proportional to the complexity of the change.
+
+---
+
+## 🎯 Why use SDD when working with AI agents?
+
+One of the biggest challenges when working with agents is giving them the right context.
+
+Models can analyze our code, identify patterns, and propose solutions, but that does not mean they know all of our architectural decisions or business rules.
+
+Let us look at an example. We are developing an Angular application and ask GitHub Copilot:
+
+> Create a user search.
+
+It sounds like a fairly simple task. However, from an engineering point of view, that instruction leaves many decisions open.
+
+Should the search work by name or by email? Do we call an API or filter local data? What happens when there are no results? Should we use Angular Material? How do we manage state? Which architecture must we respect?
+
+If we do not answer these questions, the agent will have to make decisions for us. Those decisions may be technically valid, but not necessarily correct for our project.
+
+### How do we solve it with SDD?
+
+Instead of starting directly with implementation, we can define a simple specification:
+
+```markdown
+# Feature: User Search
+
+## Requirements
+
+- Search users by name or email.
+- Display matching results.
+- Show an empty state when no results are found.
+- Use existing Angular Material components.
+- Follow the current project architecture.
+- Include unit tests.
+```
+
+Now we have a clearer foundation. The agent has concrete requirements, and we can check whether the implementation meets them.
+
+Still, some decisions remain open, such as the data source or the search behavior.
+
+And that is precisely another benefit of SDD: **it forces us to identify questions we would probably have discovered during implementation.**
+
+It does not eliminate errors or guarantee perfect results, but it reduces ambiguity and makes it easier to detect problems before writing code.
+
+---
+
+## ⚙️ How to start using SDD?
+
+One advantage of this approach is that we do not need to start by installing tools or frameworks.
+
+We can apply SDD using Markdown files inside our repository. To illustrate, we will continue with the Angular user search example.
+
+### 1. Start with the problem, not the code
+
+Before thinking about components, services, or methods, we need to understand what we want to solve.
+
+In our case:
+
+> We need to add a search that lets users find people by name or email within our application.
+
+It sounds basic, but it is important to separate the functional goal from its technical implementation.
+
+We are not yet deciding whether we will use Signals, Reactive Forms, or an HTTP call. First we define what the user needs.
+
+### 2. Define the specifications
+
+Now we describe the expected behavior.
+
+```markdown
+# User Search Specification
+
+## Requirements
+
+- Users can search by name.
+- Users can search by email.
+- Search results must match the entered text.
+- An empty state must appear when no results are found.
+
+## Acceptance Criteria
+
+- Searching by name returns matching users.
+- Searching by email returns matching users.
+- No matches display an empty state.
+```
+
+Here we meet one of the most important SDD concepts: **acceptance criteria**.
+
+It is not enough to state that we need a search. We must also define how we will verify that it works correctly.
+
+For example, what happens if the user types an email that does not exist? What do we show when the field is empty?
+
+The clearer the expected behavior, the easier it will be to implement and test.
+
+### 3. Define the technical design
+
+Once the requirements are set, we can start making architecture decisions.
+
+Suppose our Angular application separates responsibilities through Component, Manager, UseCase, and Repository.
+
+We could document it like this:
+
+```markdown
+# Technical Design
+
+## Framework
+
+Angular
+
+## Architecture
+
+- Component: User interface.
+- Manager: State and form orchestration.
+- UseCase: Business logic.
+- Repository: Data access.
+
+## Constraints
+
+- Use Angular Material.
+- Follow existing architecture.
+- Reuse existing components.
+```
+
+Why is this separation important?
+
+Because **a functional specification should not depend on how we decide to implement the code**.
+
+The user needs to search for information. They do not need to know whether we internally use Signals, RxJS, or a particular architectural pattern.
+
+Specifications describe the behavior; the technical design establishes how we are going to build it.
+
+Also, if our project already has architecture documentation, we can reference it instead of duplicating information.
+
+### 4. Organize the implementation into tasks
+
+With requirements and design defined, we can split development into concrete tasks.
+
+```markdown
+# Tasks
+
+- [ ] Create search component.
+- [ ] Implement search logic.
+- [ ] Handle empty results.
+- [ ] Integrate Angular Material.
+- [ ] Implement unit tests.
+- [ ] Validate acceptance criteria.
+```
+
+This lets us work incrementally.
+
+Instead of asking the agent to implement the whole feature without checkpoints, we can review progress and validate each stage.
+
+It is also useful when we need to interrupt a session and resume the work later.
+
+### 5. Implement and validate
+
+Now it is time to use our AI agent.
+
+We can ask it to implement the tasks following the specifications and the technical design.
+
+But there is something we must not forget:
+
+**Just because the agent has finished generating code does not mean the feature is done.**
+
+We still need to review which files it modified, check that it respected the architecture, run the tests, and validate the acceptance criteria.
+
+The specifications help us determine whether the result meets what we defined.
+
+---
+
+## 🤖 SDD, instructions, and Skills: aren't we documenting the same thing?
+
+This is a common doubt when we start working with agents.
+
+If we already have instructions for GitHub Copilot, architecture documentation, and Skills to automate tasks, do we really need specifications?
+
+The answer lies in understanding the responsibility of each element.
+
+| Element | Responsibility |
+|---|---|
+| **Instructions** | Define the general rules the agent must follow. |
+| **Specifications** | Describe the behavior a feature must have. |
+| **Technical design** | Establishes how we will implement the solution. |
+| **Skills** | Define reusable procedures for specific tasks. |
+| **Tests** | Check specific behaviors and conditions of the software. |
+
+For example, we may have a `.github/copilot-instructions.md` file stating that our project uses Angular, TypeScript, and a specific architecture.
+
+We may also have a Skill to run unit tests or review code quality.
+
+But none of those instructions, by themselves, explain what our new user search should do. That responsibility belongs to the specifications.
+
+The important thing is to avoid duplication.
+
+**We do not need to copy our entire architecture into every feature or repeat general instructions in every document.**
+
+We should maintain a clear source of truth for each type of information.
+
+---
+
+## ✅ Advantages of working with SDD
+
+### Less ambiguity, more clarity
+
+Defining requirements before implementing reduces incorrect interpretations. This is especially useful when working with agents that must make decisions during code generation.
+
+### Better development organization
+
+We can split complex features into small tasks, set priorities, and track progress.
+
+### Greater technical consistency
+
+Specifications and design help keep the implementation aligned with the project's needs.
+
+### Better collaboration
+
+When several developers or agents work on a feature, having a shared reference makes it easier to keep the same goal.
+
+### Clearer validation
+
+Acceptance criteria let us check whether the implementation meets the expected behavior.
+
+### Greater traceability
+
+We can understand what was requested, why a decision was made, and what behavior was supposed to be implemented.
+
+---
+
+## ❌ Disadvantages: SDD also has a cost
+
+Like any development approach, SDD has advantages, but it also involves certain trade-offs.
+
+### It requires upfront preparation
+
+Before starting to code, we need to spend time defining requirements. This can seem unnecessary when we are used to solving everything directly from the editor.
+
+### Specifications need maintenance
+
+If we change a feature's behavior, we must keep its documentation up to date. Otherwise, we risk working with incorrect information.
+
+### We can generate unnecessary documentation
+
+It makes no sense to create a proposal, a technical design, and a task list to change the text of a button. Applying SDD without judgment can end up slowing development down.
+
+### There is a learning curve
+
+The team must get used to defining, reviewing, and validating requirements before implementing.
+
+### It does not automatically guarantee quality
+
+We can have perfectly organized specifications and still generate incorrect code. SDD does not replace tests, code reviews, or technical judgment.
+
+---
+
+## 🧐 When is it worth using SDD?
+
+Not every change requires the same level of planning.
+
+| Type of change | Is SDD worth it? |
+|---|---|
+| New feature | ✅ Yes |
+| Complex business rules | ✅ Yes |
+| Major refactoring | ✅ Yes |
+| Changes affecting several components | ✅ Yes |
+| Integration with external services | ✅ Yes |
+| Simple CSS fix | ⚪ Not necessarily |
+| Changing a button's text | ⚪ Not necessarily |
+| Small, localized fix | ⚪ Depends on the impact |
+
+In my opinion, the key is to use it when it truly adds value.
+
+If we need to implement a feature that affects several components, services, and business rules, having specifications can save us a lot of work.
+
+On the other hand, for a small, localized change, a clear instruction and a quick validation are probably enough.
+
+**SDD should help us develop better, not turn into bureaucracy.**
+
+---
+
+## 💡 The real change is not in the tool
+
+When we start using AI agents, it is easy to focus on finding the best model, the best editor, or the tool that generates code the fastest.
+
+But generation speed is not the only thing that matters.
+
+We also need to control what we are building, why we are building it, and how we verify that it works.
+
+SDD proposes changing the starting point.
+
+Instead of starting by asking:
+
+**What prompt do I need to generate this feature?**
+
+We can start with a different question:
+
+**Am I clear enough about what this feature should do?**
+
+It seems like a small difference, but it can completely change how we work.
+
+Because developing software is not only about writing code. It also involves analyzing problems, defining requirements, making decisions, and validating solutions.
+
+And those responsibilities remain ours, even when we use artificial intelligence.
+
+---
+
+## 🚀 Next step: from SDD to OpenSpec
+
+So far we have seen that we can start with SDD using Markdown files and manually organizing requirements, specifications, designs, and tasks.
+
+This approach works, especially when we are learning or working on small projects.
+
+But what happens when we have several changes in parallel, multiple features, or different agents working on the same repository?
+
+Keeping all that information organized can start to become complicated.
+
+This is where tools like **OpenSpec** come in.
+
+OpenSpec lets us structure specifications and manage changes within our repository, following a defined workflow.
+
+For example:
+
+```text
+Proposal
+    ↓
+Specifications
+    ↓
+Technical design
+    ↓
+Tasks
+    ↓
+Implementation
+    ↓
+Verification
+    ↓
+Change archive
+```
+
+We can also use it together with GitHub Copilot in Agent mode to implement features following the specifications we have defined.
+
+The idea is to move from working with independent documents to a more organized, repeatable, and easy-to-maintain process.
+
+### 📌 Next article: OpenSpec Starter
+
+In the next article we will put these concepts into practice.
+
+We will see what OpenSpec is, how to install and configure it in VS Code, how to integrate it with GitHub Copilot, and how to organize proposals, specifications, designs, and tasks.
+
+We will also see how to combine it with our instructions, Skills, and existing documentation, without duplicating information.
+
+And to understand the whole process, we will implement a real feature in Angular, from the initial proposal through validation and closing the change.
+
+Because working with AI agents is not only about learning to write better prompts.
+
+**We also need to learn how to define correctly what we want to build.**
+
+And that is the real value of working with specifications.
