@@ -15,6 +15,7 @@ Haz push, crea tags y abre el PR solo tras confirmación explícita del usuario.
 - Lista los changes en `openspec/changes/` (ignora `archive/`). Si hay más de uno, pregunta cuál usar.
 - Lee `openspec/changes/<change>/proposal.md`. Su sección **Why** y **What Changes** es el contexto del PR. Si falta, detente y avisa.
 - Pregunta contra qué **rama destino** abrir el PR. Por defecto es `main`. No continúes sin respuesta.
+- Pregunta quién será el **reviewer** del PR, con su login de GitHub. GitHub no permite pedir revisión al autor del PR, así que si la respuesta es el propio autor (`gh api user --jq .login`), pide otro login antes de continuar. Si el usuario no quiere reviewer, sigue sin asignar y avísalo.
 
 ### 2. Comprueba la rama de trabajo
 ```bash
@@ -80,8 +81,12 @@ Nunca uses `--force`.
 ### 9. Abre el PR en draft (tras confirmación)
 Guarda la descripción en `$TMPDIR/pr-body.md` y ejecuta:
 ```bash
-gh pr create --draft --base <destino> --head <rama> --title "<título>" --label "<etiqueta>" --body-file "$TMPDIR/pr-body.md"
+gh pr create --draft --base <destino> --head <rama> --title "<título>" --label "<etiqueta>" --assignee "<autor>" --reviewer "<reviewer>" --body-file "$TMPDIR/pr-body.md"
 ```
+Si no hay reviewer, omite `--reviewer`.
+
+- **Asignee**: el autor del PR, obtenido con `gh api user --jq .login`. Se asigna siempre con `--assignee`.
+- **Reviewer**: se asigna como revisor real de GitHub con `--reviewer <login>`, no como sección del cuerpo. GitHub no permite pedir revisión al autor del PR: si el reviewer es el autor, el comando no falla pero no queda asignado. Tras crear el PR, comprueba `reviewRequests` con `gh pr view <n> --json reviewRequests` y avisa si está vacío.
 
 - **Título**: el mismo asunto del commit, en formato Conventional Commits.
 - **Etiqueta**: se deriva del tipo del commit. Comprueba que existe con `gh label list`.
@@ -89,12 +94,11 @@ gh pr create --draft --base <destino> --head <rama> --title "<título>" --label 
   - `fix` → `bug`
   - `docs` → `documentation`
   - Resto de tipos (`refactor`, `perf`, `test`, `style`, `build`, `ci`, `chore`, `revert`) → una etiqueta con el nombre del tipo. Si no existe, pregunta antes de crearla con `gh label create`.
-- **Reviewer**: la skill no asigna reviewer. Deja la sección `👀 Reviewer` del template para que el usuario la edite.
-- **Descripción** en español, con este formato:
+- **Descripción** en español, en primera persona y con tono directo, como explica el usuario sus cambios (ver la sección 1 de `.claude/rules/convention.md`). Con este formato:
 
   ```markdown
   ## 📝 Resumen
-  Qué cambia y por qué, a partir de **Why** y **What Changes** del proposal.
+  Explica en 2 a 4 frases qué cambió y por qué, a partir de **Why** y **What Changes** del proposal. Usa expresiones como "Agregué…", "Ahora permite…", "Corregí…", "Hice que…", "Ahora también tiene que…". No uses lenguaje formal ni frases genéricas.
 
   ## 🧩 Change de OpenSpec
   `openspec/changes/<change>/`
@@ -102,22 +106,13 @@ gh pr create --draft --base <destino> --head <rama> --title "<título>" --label 
   ## 🏷️ Tag
   `<tag>`
 
-  ## ✅ Validación
-  - ✅ / ❌ `npx tsc --noEmit`: <resultado real>
-  - ✅ / ❌ `npm run lint`: <resultado real>
-  - ✅ / ❌ `npm run build`: <resultado real>
-
-  ## ⚠️ Limitaciones conocidas
-  Tareas pendientes de `tasks.md`, aprobaciones pendientes o "Ninguna".
-
-  ## 👀 Reviewer
-  `<reviewer>`
 
   ```
 
-Usa un icono por sección y uno de ✅ o ❌ en cada resultado de validación. No inventes resultados: si un comando no se ejecutó, márcalo como ⏭️ "no ejecutado". La descripción sigue el tono de `.claude/rules/convention.md`, pero se escribe en español.
+Usa un icono por sección. Antes de crear el PR, lee el archivo `--body-file` y comprueba que describe este change y no otro.
 
-Escribe solo resultados que hayas ejecutado. Si un comando no se ejecutó, indícalo.
+Ejemplo de resumen en el tono esperado:
+> Agregué un buscador en `/blog` para encontrar posts publicados. Ahora busca por título, extracto y etiquetas, y si escribo varias palabras tienen que coincidir todas. No distingue mayúsculas ni tildes. Hice que, si no hay resultados, muestre un mensaje y un botón para limpiar la búsqueda.
 
 ### 10. Informa
 Devuelve la URL del PR, el título, la rama destino, el tag creado y el resultado de la validación. No marques el PR como listo para revisión ni hagas merge.
@@ -129,4 +124,4 @@ Devuelve la URL del PR, el título, la rama destino, el tag creado y el resultad
 - Nunca afirmes que las comprobaciones pasaron sin haberlas ejecutado con resultado exitoso.
 - No incluyas secretos, tokens ni datos personales en el commit, el tag o el PR.
 - No modifiques archivos del proyecto dentro de esta skill, salvo los que el usuario confirme en el paso 3.
-- Si `tasks.md` tiene tareas abiertas, indícalo en Limitaciones conocidas y pregunta si continuar.
+- Si `tasks.md` tiene tareas abiertas, pregunta antes de continuar.
