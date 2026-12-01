@@ -33,7 +33,9 @@ export default function BlogPost({ meta, source }: Props) {
         title={meta.title}
         description={meta.excerpt ?? ""}
         image={
-          meta.cover ?? "https://jorge-farfan.vercel.app/images/web-posts.jpeg"
+          meta.cover?.startsWith("/")
+            ? `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://jorge-farfan.vercel.app"}${meta.cover}`
+            : (meta.cover ?? "https://jorge-farfan.vercel.app/images/web-posts.jpeg")
         }
         authorName="Jorge Farfan"
         publishedTime={meta.date ?? "2025-09-03T08:00:00.000Z"}
