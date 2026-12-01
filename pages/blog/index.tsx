@@ -7,6 +7,8 @@ import { BlogListItem } from "@/components/blog/BlogListItem";
 import { BlogSearch } from "@/components/blog/BlogSearch";
 import type { BlogPostSummary } from "@/components/blog/types";
 import { filterPostsByKeywords } from "@/lib/blog-search";
+import { countPostsByTag, filterPostsByTags } from "@/lib/blog-tags";
+import { TagFilter } from "@/components/blog/TagFilter";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { useEffect, useMemo, useState } from "react";
@@ -25,11 +27,21 @@ export default function BlogIndex({ posts }: Props) {
   const { t } = useTranslation("common");
   const [view, setView] = useState<ViewMode>("cards");
   const [query, setQuery] = useState("");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  const tagCounts = useMemo(() => countPostsByTag(posts), [posts]);
 
   const filteredPosts = useMemo(
-    () => filterPostsByKeywords(posts, query),
-    [posts, query],
+    () => filterPostsByTags(filterPostsByKeywords(posts, query), selectedTags),
+    [posts, query, selectedTags],
   );
+
+  const toggleTag = (tag: string) =>
+    setSelectedTags((current) =>
+      current.includes(tag)
+        ? current.filter((value) => value !== tag)
+        : [...current, tag],
+    );
 
   useEffect(() => {
     try {
@@ -107,29 +119,43 @@ export default function BlogIndex({ posts }: Props) {
                 placeholder={t("blog.search.placeholder")}
                 clearLabel={t("blog.search.clear")}
               />
-              <div
-                role="group"
-                aria-label={t("blog.view.label")}
-                className="flex justify-end gap-2"
-              >
-                <button
-                  type="button"
-                  aria-pressed={view === "cards"}
-                  onClick={() => changeView("cards")}
-                  className={viewButtonClass(view === "cards")}
+              <div className="flex justify-end gap-2">
+                <TagFilter
+                  tags={tagCounts}
+                  selected={selectedTags}
+                  onToggle={toggleTag}
+                  onClear={() => setSelectedTags([])}
+                  labels={{
+                    button: t("blog.tags.button"),
+                    clearAll: t("blog.tags.clear"),
+                    removeTag: (tag: string) => t("blog.tags.remove", { tag }),
+                    appliedTitle: t("blog.tags.applied"),
+                  }}
+                />
+                <div
+                  role="group"
+                  aria-label={t("blog.view.label")}
+                  className="flex justify-end gap-2"
                 >
-                  <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-                  {t("blog.view.cards")}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={view === "list"}
-                  onClick={() => changeView("list")}
-                  className={viewButtonClass(view === "list")}
-                >
-                  <List className="h-4 w-4" aria-hidden="true" />
-                  {t("blog.view.list")}
-                </button>
+                  <button
+                    type="button"
+                    aria-pressed={view === "cards"}
+                    onClick={() => changeView("cards")}
+                    className={viewButtonClass(view === "cards")}
+                  >
+                    <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+                    {t("blog.view.cards")}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={view === "list"}
+                    onClick={() => changeView("list")}
+                    className={viewButtonClass(view === "list")}
+                  >
+                    <List className="h-4 w-4" aria-hidden="true" />
+                    {t("blog.view.list")}
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -137,7 +163,7 @@ export default function BlogIndex({ posts }: Props) {
               aria-live="polite"
               className="mb-6 text-sm text-gray-500 dark:text-neutral-400"
             >
-              {query.trim()
+              {query.trim() || selectedTags.length > 0
                 ? t("blog.search.resultsCount", { count: filteredPosts.length })
                 : ""}
             </p>
