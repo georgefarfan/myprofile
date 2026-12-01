@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { BlogPostSummary } from "./types";
+import { Tag } from "./Tag";
 
 export function BlogListItem({ slug, meta }: BlogPostSummary) {
   return (
@@ -29,12 +30,7 @@ export function BlogListItem({ slug, meta }: BlogPostSummary) {
           )}
           {Array.isArray(meta.tags) &&
             meta.tags.slice(0, 3).map((tag: string) => (
-              <span
-                key={tag}
-                className="inline-flex items-center rounded-full border border-gray-200 dark:border-neutral-700 px-2 py-0.5 text-[11px] text-gray-600 dark:text-neutral-300"
-              >
-                {tag}
-              </span>
+              <Tag key={tag} label={tag} />
             ))}
         </div>
       </Link>

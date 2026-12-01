@@ -8,6 +8,7 @@ import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Seo from "@/components/SEO";
 import Image from "next/image";
+import { Tag } from "@/components/blog/Tag";
 
 type Props = {
   slug: string;
@@ -69,6 +70,14 @@ export default function BlogPost({ meta, source }: Props) {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
               />
             </div>
+          </div>
+        )}
+
+        {Array.isArray(meta.tags) && meta.tags.length > 0 && (
+          <div className="mb-6 flex flex-wrap gap-2">
+            {meta.tags.map((tag: string) => (
+              <Tag key={tag} label={tag} />
+            ))}
           </div>
         )}
 

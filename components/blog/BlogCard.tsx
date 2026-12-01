@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { BlogPostSummary } from "./types";
+import { Tag } from "./Tag";
 
 export function BlogCard({ slug, meta }: BlogPostSummary) {
   return (
@@ -52,12 +53,7 @@ export function BlogCard({ slug, meta }: BlogPostSummary) {
           {Array.isArray(meta.tags) && meta.tags.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {meta.tags.slice(0, 3).map((tag: string) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center rounded-full border border-gray-200 dark:border-neutral-700 px-2 py-0.5 text-[11px] text-gray-600 dark:text-neutral-300"
-                >
-                  {tag}
-                </span>
+                <Tag key={tag} label={tag} />
               ))}
             </div>
           )}
