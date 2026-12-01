@@ -22,6 +22,12 @@
       "empty": "No articles match your search.",
       "resultsCount": "{{count}} results"
     },
+    "tags": {
+      "button": "Filters",
+      "clear": "Clear filters",
+      "remove": "Remove {{tag}}",
+      "applied": "Applied filters"
+    },
     "posts": {
       "nextJsMicrofrontend": {
         "title": "Next.js Microfrontend Boilerplate",
