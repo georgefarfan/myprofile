@@ -1,0 +1,186 @@
+---
+title: "OpenSpec: primeros pasos para desarrollar con IA"
+excerpt: "Instalación, comandos básicos y un flujo de trabajo práctico con OpenSpec para definir requisitos antes de pedirle código a un agente de IA."
+date: "2026-12-01"
+tags: ["openspec", "sdd", "github-copilot", "ai-engineering"]
+cover: "/images/openspec-primeros-pasos-banner.svg"
+published: true
+---
+
+# 🚀 OpenSpec: primeros pasos para desarrollar con IA
+
+## 👋 Introducción
+
+Si trabajas con agentes de IA como GitHub Copilot, Claude o Codex, seguramente alguna vez pediste implementar una funcionalidad y el agente empezó a modificar archivos sin tener demasiado claro el alcance. Para organizar mejor estos cambios podemos usar **OpenSpec**, una herramienta que nos ayuda a definir requisitos antes de escribir código.
+
+Vamos a ver cómo instalarla, cuáles son sus comandos principales y cómo encaja en un flujo de trabajo real.
+
+## 🧠 ¿Qué es OpenSpec?
+
+OpenSpec está orientado al **Specification-Driven Development (SDD)**: primero describimos qué queremos construir y cómo debería comportarse; después pasamos a implementarlo. No reemplaza nuestro editor ni nuestro asistente de IA. Nos permite mantener las especificaciones y las tareas dentro del proyecto, en lugar de depender solamente de una conversación con el agente.
+
+## ⚙️ Instalación
+
+Necesitamos Node.js y npm. Instalamos OpenSpec desde la terminal:
+
+```bash
+npm install -g @fission-ai/openspec@latest
+```
+
+Comprobamos la instalación:
+
+```bash
+openspec --version
+```
+
+Después entramos en la raíz del proyecto y lo inicializamos:
+
+```bash
+openspec init
+```
+
+Durante la configuración podemos preparar la integración con los agentes compatibles que vayamos a utilizar.
+
+## 📂 ¿Cómo se organiza?
+
+OpenSpec guarda los cambios y las especificaciones en la carpeta `openspec`. Una estructura habitual, una vez creada una propuesta, puede verse así:
+
+```text
+openspec/
+├── changes/
+│   ├── archive/
+│   └── buscador-articulos/
+│       ├── proposal.md
+│       ├── design.md
+│       ├── tasks.md
+│       └── specs/
+└── specs/
+```
+
+- **`proposal.md`**: explica qué queremos cambiar y por qué.
+- **`design.md`**: recoge las decisiones técnicas cuando hacen falta.
+- **`tasks.md`**: divide la implementación en tareas.
+- **`changes/<cambio>/specs/`**: define los requisitos que introduce o modifica el cambio.
+- **`specs/`**: mantiene las especificaciones vigentes del proyecto.
+- **`changes/archive/`**: conserva los cambios archivados.
+
+Lo interesante es que esta documentación vive en el repositorio y podemos versionarla con Git.
+
+## 💻 Comandos básicos
+
+### Desde la terminal
+
+| Comando | Para qué sirve |
+| --- | --- |
+| `openspec init` | Inicializar OpenSpec en el proyecto. |
+| `openspec list` | Consultar los cambios disponibles. |
+| `openspec show <change>` | Ver el detalle de un cambio. |
+| `openspec validate <change>` | Validar la estructura de sus especificaciones. |
+| `openspec archive <change>` | Archivar un cambio completado. |
+| `openspec update` | Actualizar las instrucciones de integración con los agentes compatibles. |
+
+### Desde el agente de IA
+
+| Comando | Para qué sirve |
+| --- | --- |
+| `/opsx:explore` | Explorar una idea antes de planificarla. |
+| `/opsx:propose` | Preparar la propuesta y los artefactos del cambio. |
+| `/opsx:apply` | Implementar las tareas definidas. |
+| `/opsx:verify` | Revisar el resultado frente a las especificaciones. |
+| `/opsx:archive` | Archivar el cambio terminado. |
+
+Estos últimos se ejecutan en el agente configurado, no como comandos de shell. Su disponibilidad y sintaxis pueden variar según la integración y la versión de OpenSpec.
+
+## 🔄 Flujo de trabajo: agregar un buscador de artículos
+
+Imaginemos que tenemos un blog y queremos agregar un buscador por título y categoría. En vez de pedir directamente que escriba el código, podemos organizar el cambio en unos pasos.
+
+### 1. Explorar
+
+En el chat del agente usamos:
+
+```text
+/opsx:explore
+```
+
+Y planteamos la idea:
+
+> Quiero agregar un buscador de artículos por título y categoría. Revisemos primero cómo está organizada la aplicación y qué componentes podemos reutilizar.
+
+En esta etapa buscamos entender el alcance y resolver dudas, sin empezar a modificar archivos.
+
+### 2. Preparar la propuesta
+
+```text
+/opsx:propose
+```
+
+Podemos pedir:
+
+> Vamos a preparar el cambio para agregar un buscador de artículos. Debe filtrar por título y categoría y mostrar un mensaje cuando no haya resultados.
+
+El agente prepara los artefactos de planificación. Antes de seguir, revisamos que los requisitos y las tareas tengan sentido.
+
+### 3. Consultar y validar
+
+Desde la terminal podemos listar los cambios, consultar el nuestro y validarlo:
+
+```bash
+openspec list
+openspec show buscador-articulos
+openspec validate buscador-articulos
+```
+
+Aquí `buscador-articulos` es el nombre de ejemplo del cambio: debemos usar el nombre que realmente se haya creado. La validación comprueba las especificaciones, pero no sustituye los tests ni una revisión funcional.
+
+### 4. Implementar
+
+Cuando estamos conformes con la propuesta, volvemos al agente:
+
+```text
+/opsx:apply
+```
+
+El agente trabaja a partir de las tareas y especificaciones. Seguimos revisando los cambios, sobre todo si afectan componentes compartidos o decisiones de arquitectura.
+
+### 5. Verificar
+
+```text
+/opsx:verify
+```
+
+Comprobamos que la implementación corresponda a lo definido. También ejecutamos los tests del proyecto y probamos el comportamiento de la funcionalidad.
+
+### 6. Archivar
+
+Si el cambio está terminado:
+
+```text
+/opsx:archive
+```
+
+De esta forma conservamos el historial del cambio y actualizamos las especificaciones vigentes cuando corresponde.
+
+## 🧩 ¿Qué ganamos con este enfoque?
+
+Para mí, lo más útil es separar la planificación de la implementación. Cuando trabajamos con agentes de IA es fácil ir sumando requisitos sobre la marcha y terminar perdiendo el contexto. Con OpenSpec tenemos una referencia para revisar qué se pidió, qué falta y qué se implementó.
+
+Eso no significa que debamos generar documentación extensa para cualquier ajuste pequeño. La idea es usar las especificaciones cuando aportan claridad, especialmente en funcionalidades con varios requisitos o cambios que afectan distintas partes de la aplicación.
+
+## 🚀 Conclusión
+
+OpenSpec nos ayuda a definir mejor los cambios antes de llevarlos al código. Vimos cómo instalarlo, consultar sus comandos y seguir un flujo sencillo desde la idea hasta el archivo del cambio. En próximos artículos podemos profundizar en su integración con GitHub Copilot y en la estructura de las especificaciones.
+
+**La idea es simple: tener claro qué queremos construir para mantener el control sobre cómo lo desarrollamos.**
+
+## 📚 Referencias y documentación oficial
+
+Estas son las fuentes oficiales que podemos consultar para ampliar la información y comprobar los comandos de la versión que estemos utilizando:
+
+- **Sitio oficial:** [OpenSpec](https://openspec.dev/).
+- **Repositorio y documentación:** [Fission-AI/OpenSpec en GitHub](https://github.com/Fission-AI/OpenSpec).
+- **Paquete npm:** [@fission-ai/openspec](https://www.npmjs.com/package/@fission-ai/openspec).
+- **Issues y propuestas:** [GitHub Issues](https://github.com/Fission-AI/OpenSpec/issues).
+- **Versiones publicadas:** [GitHub Releases](https://github.com/Fission-AI/OpenSpec/releases).
+
+> **Nota:** OpenSpec evoluciona con el tiempo. Antes de seguir los comandos, conviene comprobar que correspondan a la versión instalada y a la integración con nuestro agente.

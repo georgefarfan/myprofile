@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSpec: primeros pasos para desarrollar con IA</title>
+  <desc id="desc">Banner negro con el logo pixelado de OpenSpec y el flujo Explorar, Proponer, Implementar, Verificar y Archivar.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#262626"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1200" height="630" fill="#000000"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- Logo pixelado de OpenSpec -->
+  <g fill="#f5f5f5">
+    <rect x="150" y="121" width="28" height="28"/>
+    <rect x="180" y="121" width="28" height="28"/>
+    <rect x="120" y="151" width="28" height="28"/>
+    <rect x="210" y="151" width="28" height="28"/>
+    <rect x="91" y="181" width="28" height="28"/>
+    <rect x="151" y="181" width="28" height="28"/>
+    <rect x="181" y="181" width="28" height="28"/>
+    <rect x="241" y="181" width="28" height="28"/>
+    <rect x="91" y="211" width="28" height="28"/>
+    <rect x="151" y="211" width="28" height="28"/>
+    <rect x="181" y="211" width="28" height="28"/>
+    <rect x="241" y="211" width="28" height="28"/>
+    <rect x="91" y="241" width="28" height="28"/>
+    <rect x="151" y="241" width="28" height="28"/>
+    <rect x="181" y="241" width="28" height="28"/>
+    <rect x="241" y="241" width="28" height="28"/>
+    <rect x="121" y="271" width="28" height="28"/>
+    <rect x="211" y="271" width="28" height="28"/>
+    <rect x="151" y="301" width="28" height="28"/>
+    <rect x="181" y="301" width="28" height="28"/>
+  </g>
+
+  <!-- Etiqueta -->
+  <text x="330" y="140" font-family="Courier New, monospace" font-size="22" font-weight="700" fill="#fbbf24" letter-spacing="3">BLOG · OPENSPEC</text>
+
+  <!-- Título -->
+  <text x="330" y="250" font-family="Courier New, monospace" font-size="96" font-weight="700" fill="#f5f5f5">OpenSpec</text>
+  <text x="330" y="310" font-family="Courier New, monospace" font-size="32" fill="#d4d4d4">Primeros pasos para desarrollar</text>
+  <text x="330" y="350" font-family="Courier New, monospace" font-size="32" fill="#d4d4d4">con IA</text>
+
+  <!-- Flujo: Explorar → Proponer → Implementar → Verificar → Archivar -->
+  <line x1="132" y1="480" x2="1068" y2="480" stroke="#525252" stroke-width="3" stroke-dasharray="8 8"/>
+  <g fill="#000000" stroke="#fbbf24" stroke-width="3">
+    <rect x="108" y="468" width="24" height="24"/>
+    <rect x="348" y="468" width="24" height="24"/>
+    <rect x="588" y="468" width="24" height="24"/>
+    <rect x="828" y="468" width="24" height="24"/>
+    <rect x="1068" y="468" width="24" height="24"/>
+  </g>
+  <g font-family="Courier New, monospace" font-size="22" fill="#e5e5e5" text-anchor="middle">
+    <text x="120" y="530">Explorar</text>
+    <text x="360" y="530">Proponer</text>
+    <text x="600" y="530">Implementar</text>
+    <text x="840" y="530">Verificar</text>
+    <text x="1080" y="530">Archivar</text>
+  </g>
+</svg>
