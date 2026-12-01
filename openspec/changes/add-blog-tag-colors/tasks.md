@@ -12,5 +12,5 @@
 
 ## 3. Validación
 
-- [ ] 3.1 Revisar contraste en claro y oscuro en tarjetas, lista y detalle
+- [x] 3.1 Revisar contraste en claro y oscuro en tarjetas, lista y detalle
 - [x] 3.2 Ejecutar `npx tsc --noEmit`, `npm run build` y revisar que no haya errores nuevos de lint en los archivos tocados
